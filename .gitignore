@@ -1,0 +1,19 @@
+# Default deny. Only project sources and the synthetic fixture are tracked.
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/SECURITY.md
+!/package.json
+!/SKILL.md
+!/src/
+!/src/*.mjs
+!/test/
+!/test/*.mjs
+!/examples/
+!/examples/orbit.json
+!/scripts/
+!/scripts/audit.mjs
+!/.github/
+!/.github/workflows/
+!/.github/workflows/test.yml

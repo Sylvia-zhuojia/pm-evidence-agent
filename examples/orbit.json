@@ -1,0 +1,90 @@
+[
+  {
+    "id": "s01",
+    "date": "2031-05-05",
+    "kind": "decision",
+    "key": "catalog",
+    "text": "先开放春季星图，暂不导入深空目录。"
+  },
+  {
+    "id": "s02",
+    "date": "2031-05-08",
+    "kind": "task",
+    "key": "offline",
+    "text": "在飞行模式下测试星图缩放与平移。"
+  },
+  {
+    "id": "s03",
+    "date": "2031-05-09",
+    "kind": "metric",
+    "key": "alignment",
+    "text": "首次校准成功率",
+    "cohort": "首次观测 · 模拟样本",
+    "hits": 32,
+    "total": 64
+  },
+  {
+    "id": "s04",
+    "date": "2031-05-12",
+    "kind": "decision",
+    "key": "mode",
+    "text": "第一次打开星图时默认开启夜视。"
+  },
+  {
+    "id": "s05",
+    "date": "2031-05-12",
+    "kind": "decision",
+    "key": "catalog",
+    "text": "本期只提供春季星图和月面图。",
+    "supersedes": [
+      "s01"
+    ]
+  },
+  {
+    "id": "s06",
+    "date": "2031-05-13",
+    "kind": "done",
+    "key": "offline",
+    "text": "飞行模式下缩放与平移测试通过。",
+    "supersedes": [
+      "s02"
+    ]
+  },
+  {
+    "id": "s07",
+    "date": "2031-05-13",
+    "kind": "decision",
+    "key": "mode",
+    "text": "夜视由观测者手动开启。"
+  },
+  {
+    "id": "s08",
+    "date": "2031-05-14",
+    "kind": "risk",
+    "key": "clock",
+    "text": "跨午夜观测可能导致日志日期偏移。"
+  },
+  {
+    "id": "s09",
+    "date": "2031-05-14",
+    "kind": "task",
+    "key": "midnight",
+    "text": "用跨午夜的模拟观测复核日期归属。"
+  },
+  {
+    "id": "s10",
+    "date": "2031-05-14",
+    "kind": "metric",
+    "key": "alignment",
+    "text": "首次校准成功率",
+    "cohort": "首次观测 · 模拟样本",
+    "hits": 42,
+    "total": 70
+  },
+  {
+    "id": "s11",
+    "date": "2031-05-14",
+    "kind": "reflection",
+    "text": "下次先请观测者演示校准，再决定是否增加说明。"
+  }
+]
