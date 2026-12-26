@@ -17,3 +17,13 @@
 !/.github/
 !/.github/workflows/
 !/.github/workflows/test.yml
+!/scripts/demo.mjs
+!/web/
+!/web/app.js
+!/web/sample.mjs
+!/web/style.css
+!/web/icons.svg
+!/docs/
+!/docs/index.html
+!/preview/
+!/preview/*.png

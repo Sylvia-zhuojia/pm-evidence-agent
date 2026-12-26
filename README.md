@@ -1,29 +1,79 @@
+<div align="center">
+
 # PM Evidence Agent
 
-**一份决定，两份相反的记录，周报里该写哪一份？** 先把分歧摆出来，等确认后再更新。
+**为产品经理做的本地 AI 工作台**
 
-A local-first agent for product managers. Turn reviewed notes into traceable decisions, open tasks, risks and rate comparisons. Keep private reflections separate. Optional local inference classifies notes and retrieves cited answers without writing to your ledger.
+把会议记录变成能追溯的决策、可执行的任务和有依据的周报。
 
-Node.js 22+ · MIT · 无运行依赖 · 无需 API Key
+[![Demo](https://img.shields.io/badge/Live_Demo-Open_Workbench-ef641f?style=flat-square)](https://sylvia-zhuojia.github.io/pm-evidence-agent/)
+[![Node](https://img.shields.io/badge/Node.js-22%2B-228364?style=flat-square)](#快速开始)
+[![MIT](https://img.shields.io/badge/License-MIT-5264b5?style=flat-square)](LICENSE)
+[![Local](https://img.shields.io/badge/Local_First-No_API_Key-59657a?style=flat-square)](SECURITY.md)
 
-## 先跑一份简报
+[**打开在线工作台**](https://sylvia-zhuojia.github.io/pm-evidence-agent/)　·　[快速开始](#快速开始)　·　[接入 Agent](SKILL.md)　·　[安全说明](SECURITY.md)
 
-在项目根目录执行：
+[![工作台实拍：四项指标、本周甘特排期、Agent 简报、优先任务和版本进度](preview/desk.png)](https://sylvia-zhuojia.github.io/pm-evidence-agent/)
+
+</div>
+
+> **免登录体验**　演示使用虚构的天文观测应用 Orbit Atlas。可直接试改任务和决策，刷新即还原。请勿输入真实工作资料。
+
+## 先试一次需求变更
+
+周一说「默认开启夜视」，周二又说「用户手动开启」。周三写周报，哪条算数？
+
+1. 在[需求与决策](https://sylvia-zhuojia.github.io/pm-evidence-agent/#decisions)打开 **核对两条记录**。冲突解决前，两条都列在待确认区。
+2. 选择一个方案。Agent 追加一条决定，保留两份原始依据。去[优先级队列](https://sylvia-zhuojia.github.io/pm-evidence-agent/#tasks)勾选对应的核对任务。
+3. 打开[工作报告](https://sylvia-zhuojia.github.io/pm-evidence-agent/#reports)，查看更新后的本期完成和当前决策。点击证据编号可追溯来源，也能下载 Markdown。
+
+[![核对冲突：同时查看两份来源并选择保留的方案](preview/conflict.png)](https://sylvia-zhuojia.github.io/pm-evidence-agent/#decisions)
+
+## 工作台里有什么
+
+| 工作场景 | 可直接体验 |
+| :--- | :--- |
+| 每周排期 | [甘特排期](https://sylvia-zhuojia.github.io/pm-evidence-agent/#gantt) 切换前后周，点开任务看优先级、时间和依据；[版本进度](https://sylvia-zhuojia.github.io/pm-evidence-agent/#versions) 随完成情况更新。 |
+| 跟进需求 | [风险与冲突](https://sylvia-zhuojia.github.io/pm-evidence-agent/#risks) 区分尚未确认的说法与明确风险，保留历史决定。 |
+| 解释指标 | [数据分析](https://sylvia-zhuojia.github.io/pm-evidence-agent/#data) 展示 14 天趋势，查看样本量、分母和对照日期。 |
+| 汇报与复盘 | [日报、周报、月报、季报](https://sylvia-zhuojia.github.io/pm-evidence-agent/#reports) 共用事实账；[个人复盘](https://sylvia-zhuojia.github.io/pm-evidence-agent/#growth) 不进入导出的团队报告。 |
+| 查找依据 | [证据库](https://sylvia-zhuojia.github.io/pm-evidence-agent/#sources) 按编号或关键词检索。首页的 Agent 问答演示使用关键词匹配，本地 CLI 可接入模型。 |
+
+### 数据分析 · 从趋势回到分母
+
+首页与上周同日比，周报与期初前最后一条同组记录比。比如成功率从 50% 到 60%，变化是 **10 个百分点**，不等于某次改版带来的因果增量。
+
+[![指标趋势、统计口径和原始记录](preview/data.png)](https://sylvia-zhuojia.github.io/pm-evidence-agent/#data)
+
+### 周报与手机视图
+
+<table>
+<tr>
+<td width="74%" valign="top"><a href="https://sylvia-zhuojia.github.io/pm-evidence-agent/#reports"><img src="preview/report.png" alt="可按日、周、月、季切换的工作报告" width="100%"></a></td>
+<td width="26%" valign="top"><a href="https://sylvia-zhuojia.github.io/pm-evidence-agent/"><img src="preview/mobile.png" alt="移动端指标与 Agent 简报" width="100%"></a></td>
+</tr>
+</table>
+
+## 快速开始
+
+**只看界面**　打开[在线演示](https://sylvia-zhuojia.github.io/pm-evidence-agent/)，或下载仓库后双击 `docs/index.html`。网页没有后端，不调用模型，不保存输入。网页源码在 [web](web)，演示数据只取自 [示例账本](examples/orbit.json) 和 [虚构排期](web/sample.mjs)。
+
+**在本地使用 Agent**　需要 Node.js 22+，无需安装依赖。从项目根目录运行：
 
 ```sh
 npm run demo
 ```
 
-打开 `.local/2031-05-14-week.html`，点击一条内容查看依据。旁边的同名 Markdown 适合复核后分享。示例是完全虚构的天文观测工具，数据不是实际产品表现。
+这条命令重建在线演示的单文件页面，并用最小样本在 `.local/` 另生成带证据的 HTML 简报和 Markdown。**完整工作台是示范环境，自己的数据请用下面的本地 CLI 处理**，不要放进 `docs/`、`examples/` 或 `web/`。
 
-| 你会看到 | 为什么 |
+| 最小样本的输出 | 依据 |
 | --- | --- |
-| 夜视默认开还是手动开？〔s04, s07〕 | 两条决定冲突，暂不进入当前结论 |
-| 飞行模式测试通过〔s06〕 | 完成记录明确指向之前的待办 |
-| 校准成功率 50% → 60%〔s03, s10〕 | 同组快照相差 10 个百分点，不能推出因果 |
-| 没有 s11 | 私人复盘不会出现在简报、网页或问答中 |
+| 夜视模式待确认 | s04、s07 两条记录冲突 |
+| 飞行模式测试完成 | s06 明确替代 s02 |
+| 校准成功率由 50% 变为 60% | s03 和 s10，32/64 与 42/70 |
+| 团队简报不含 s11 | 这是一条个人复盘 |
 
-## 两种用法
+## 本地工作流
 
 **已有整理好的记录**：在仓库外或忽略目录中新建 JSON 数组。日期是报告截止日，不是系统当前日期。用不同的输出目录隔离不同项目。
 
@@ -76,4 +126,4 @@ npm run audit
 
 测试使用虚构输入和模拟模型，不需要联网。audit 检查 Git 暂存区的允许清单与常见敏感模式；只适用于 Git 工作副本。它无法判断业务机密，分享前必须人工复核。详见 [隐私和安全](SECURITY.md)。
 
-本项目是本地工具，不提供云端同步、线上账号、自动发报或后台常驻任务。
+公开演示只提供静态示例，CLI 不做云端同步。修改演示后执行 `npm run demo` 和 `node scripts/demo.mjs --check`。图标来自 [Lucide](https://lucide.dev)，许可随 [图标文件](web/icons.svg) 一同分发。

@@ -13,5 +13,6 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - run: node scripts/demo.mjs --check
       - run: npm run audit
       - run: npm run demo

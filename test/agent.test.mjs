@@ -7,10 +7,23 @@ import {join} from 'node:path'
 import {brief, validate, reflections} from '../src/ledger.mjs'
 import {markdown, dashboard} from '../src/render.mjs'
 import {ask, propose} from '../src/model.mjs'
+import {sample} from '../web/sample.mjs'
 
 const source = 'examples/orbit.json'
 const rows = JSON.parse(readFileSync(source))
 const end = '2031-05-14'
+test('the interactive example uses real ledger rules and excludes reflection from reports', () => {
+  const demo = sample(rows)
+  const b = brief(demo.rows,end)
+  assert.equal(b.sections['指标'].length,4)
+  assert.equal(b.sections['待办'].length,demo.plans.filter(p=>!p.done).length)
+  assert.equal(b.sections['待确认'].length,1)
+  for (const note of demo.rows.filter(r=>r.kind==='reflection')) assert.ok(!markdown(b).includes(note.text))
+  assert.ok(demo.plans.every(p=>demo.rows.some(r=>r.key===p.key&&r.kind==='task')))
+  const html = readFileSync('docs/index.html','utf8')
+  assert.match(html,/default-src 'none'/)
+  assert.doesNotMatch(html,/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage)\b/)
+})
 const week = brief(rows,end)
 const result = value => async () => ({ok:true,json:async()=>({message:{content:JSON.stringify(value)}})})
 

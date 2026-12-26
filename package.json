@@ -1,6 +1,6 @@
 {
   "name": "pm-evidence-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local-first product briefs with evidence, conflict review and opt-in local inference.",
   "type": "module",
   "private": true,
@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "demo": "node src/cli.mjs build examples/orbit.json --date 2031-05-14 --period week",
+    "demo": "node scripts/demo.mjs && node src/cli.mjs build examples/orbit.json --date 2031-05-14 --period week",
     "test": "node --test",
     "audit": "node scripts/audit.mjs"
   }
