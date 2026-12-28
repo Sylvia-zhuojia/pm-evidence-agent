@@ -13,7 +13,7 @@
 
 [**打开在线工作台**](https://sylvia-zhuojia.github.io/pm-evidence-agent/)　·　[快速开始](#快速开始)　·　[接入 Agent](SKILL.md)　·　[安全说明](SECURITY.md)
 
-[![工作台实拍：四项指标、本周甘特排期、Agent 简报、优先任务和版本进度](preview/desk.png)](https://sylvia-zhuojia.github.io/pm-evidence-agent/)
+[![工作台实拍：四项指标、本周甘特排期、Agent 简报、优先任务和版本进度](https://raw.githubusercontent.com/Sylvia-zhuojia/pm-evidence-agent/main/preview/desk.png)](https://sylvia-zhuojia.github.io/pm-evidence-agent/)
 
 </div>
 
@@ -27,7 +27,7 @@
 2. 选择一个方案。Agent 追加一条决定，保留两份原始依据。去[优先级队列](https://sylvia-zhuojia.github.io/pm-evidence-agent/#tasks)勾选对应的核对任务。
 3. 打开[工作报告](https://sylvia-zhuojia.github.io/pm-evidence-agent/#reports)，查看更新后的本期完成和当前决策。点击证据编号可追溯来源，也能下载 Markdown。
 
-[![核对冲突：同时查看两份来源并选择保留的方案](preview/conflict.png)](https://sylvia-zhuojia.github.io/pm-evidence-agent/#decisions)
+[![核对冲突：同时查看两份来源并选择保留的方案](https://raw.githubusercontent.com/Sylvia-zhuojia/pm-evidence-agent/main/preview/conflict.png)](https://sylvia-zhuojia.github.io/pm-evidence-agent/#decisions)
 
 ## 工作台里有什么
 
@@ -43,14 +43,14 @@
 
 首页与上周同日比，周报与期初前最后一条同组记录比。比如成功率从 50% 到 60%，变化是 **10 个百分点**，不等于某次改版带来的因果增量。
 
-[![指标趋势、统计口径和原始记录](preview/data.png)](https://sylvia-zhuojia.github.io/pm-evidence-agent/#data)
+[![指标趋势、统计口径和原始记录](https://raw.githubusercontent.com/Sylvia-zhuojia/pm-evidence-agent/main/preview/data.png)](https://sylvia-zhuojia.github.io/pm-evidence-agent/#data)
 
 ### 周报与手机视图
 
 <table>
 <tr>
-<td width="74%" valign="top"><a href="https://sylvia-zhuojia.github.io/pm-evidence-agent/#reports"><img src="preview/report.png" alt="可按日、周、月、季切换的工作报告" width="100%"></a></td>
-<td width="26%" valign="top"><a href="https://sylvia-zhuojia.github.io/pm-evidence-agent/"><img src="preview/mobile.png" alt="移动端指标与 Agent 简报" width="100%"></a></td>
+<td width="74%" valign="top"><a href="https://sylvia-zhuojia.github.io/pm-evidence-agent/#reports"><img src="https://raw.githubusercontent.com/Sylvia-zhuojia/pm-evidence-agent/main/preview/report.png" alt="可按日、周、月、季切换的工作报告" width="100%"></a></td>
+<td width="26%" valign="top"><a href="https://sylvia-zhuojia.github.io/pm-evidence-agent/"><img src="https://raw.githubusercontent.com/Sylvia-zhuojia/pm-evidence-agent/main/preview/mobile.png" alt="移动端指标与 Agent 简报" width="100%"></a></td>
 </tr>
 </table>
 

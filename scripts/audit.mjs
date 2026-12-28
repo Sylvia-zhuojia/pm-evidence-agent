@@ -15,8 +15,7 @@ const checks = [
   /(?:^|[^\d])\+?\d[\d ()-]{9,}\d(?:[^\d]|$)/m,
   /(?:github_pat_|gh[pousr]_|sk-[a-z0-9]|AKIA|Bearer\s+)[\w-]{10,}/i,
   /(?:password|token|secret|api[_-]?key|#key)\s*[:=]\s*["']?[^\s"']{6,}/i,
-  /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
-  /[a-z\d_+/=-]{48,}/i
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----/
 ]
 // Only browser screenshots without ancillary metadata are allowed. Review pixels separately.
 function screenshot(buf) {
@@ -45,7 +44,12 @@ for (const entry of files) {
     continue
   }
   const body = new TextDecoder('utf8',{fatal:true}).decode(blob).replace(sprite,'')
-  if (body.includes('\0') || checks.some(re => re.test(body))) bad.push(path)
+  // Check public screenshot links segment by segment, not as one base64-like string.
+  const tokens = body.replace(
+    /https:\/\/raw\.githubusercontent\.com\/[\w-]+\/pm-evidence-agent\/main\/preview\/[a-z]+\.png/g,
+    url => url.replaceAll('/', ' ')
+  )
+  if (body.includes('\0') || checks.some(re => re.test(body)) || /[a-z\d_+/=-]{48,}/i.test(tokens)) bad.push(path)
 }
 if (bad.length || allow.size) throw Error('Review staged content: '+bad.join(', ')+'; missing: '+[...allow].join(', '))
 console.log('Checked '+files.length+' tracked files; review text and screenshots manually.')
